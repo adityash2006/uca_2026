@@ -1,4 +1,6 @@
-package JAVA.Tries;
+// package JAVA.Tries;`
+
+import java.util.ArrayList;
 
 class TrieNode{
     Integer value;
@@ -59,7 +61,7 @@ public class trie {
         return false;
     } 
 
-
+   
     public void del (String word){
         del(root,word,0);
     }
@@ -83,9 +85,73 @@ public class trie {
     return false;
 }
 
+ public ArrayList<String> collectAllKeys(String word){
+        TrieNode node = searchNode(word);
+        ArrayList<String> ans = new ArrayList<>();
+        collectAllKeys(node,word,ans);
 
-public static void main(String[] args) {
-    System.out.println("ss");
-}
+        return ans;
+    }
+
+    public void collectAllKeys(TrieNode node,String word,ArrayList<String> res){
+        if(node == null) return ;
+        if(node.value!=null){
+            res.add(word);
+        }
+
+        for(int i=0;i<26;i++){
+            if(node.children[i]!=null){
+                char ch = (char)('a'+i);
+                collectAllKeys(node.children[i],word+ch,res);
+            }
+        }
+    }
+
+    public ArrayList<String> collectKeysWithLength(String word,int length){
+        TrieNode node = searchNode(word);
+        ArrayList<String> ans = new ArrayList<>();
+        collectKeysWithLength(node,word,ans,length);
+        return ans;
+    }
+    public void collectKeysWithLength(TrieNode node,String word,ArrayList<String> res,int length){
+         if(node == null) return ;
+         
+        if(node.value!=null && word.length()==length){
+            res.add(word);
+            return;
+        }
+        if(word.length()==length) return ;
+
+        for(int i=0;i<26;i++){
+            if(node.children[i]!=null){
+                char ch = (char)('a'+i);
+                collectKeysWithLength(node.children[i],word+ch,res,length);
+            }
+        }
+    }
+
+    public ArrayList<String> collectKeysWithLengthSuff(String word,int length){
+        TrieNode node = root;
+        ArrayList<String> ans = new ArrayList<>();
+        collectKeysWithLengthSuff(node,"",ans,length,word);
+        return ans;
+    }
+
+    public void collectKeysWithLengthSuff(TrieNode node,String word,ArrayList<String> res,int length,String suff){
+        if(node == null) return ;
+         
+        if(word.length()==length-1 && node.children[suff.charAt(0)-'a']!=null && node.children[suff.charAt(0)-'a'].value!=null){
+            res.add(word+suff);
+            return;
+        }
+        if(word.length()==length-1) return ;
+
+        for(int i=0;i<26;i++){
+            if(node.children[i]!=null){
+                char ch = (char)('a'+i);
+                collectKeysWithLengthSuff(node.children[i],word+ch,res,length,suff);
+            }
+        }
+    }
    
 }
