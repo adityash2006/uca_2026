@@ -15,14 +15,13 @@ public class Trietest {
         t1.insert("tomms", 0);
         t1.insert("tomas", 0);
         t1.insert("thmas", 0);
-
-
-
         // System.out.println(t1.startsWith("g"));
         // System.out.println(t1.collectAllKeys("to"));
 
         // System.out.println(t1.collectKeysWithLength("th",5)); // prefix
-        System.out.println(t1.collectKeysWithLengthSuff("s",4)); //suffix
+        // System.out.println(t1.collectKeysWithLengthSuff("s",4)); //suffix
+
+         System.out.println(t1.collectKeysWithWildCard("****s")); // this is of fixed length only 
 
     }
 }

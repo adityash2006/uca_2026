@@ -154,4 +154,35 @@ public class trie {
         }
     }
    
+    public ArrayList<String> collectKeysWithWildCard(String word){
+        TrieNode node = root;
+        ArrayList<String> ans = new ArrayList<>();
+        collectKeysWithWildCard(node,"",ans,0,word);
+        return ans;
+    }
+
+    public void collectKeysWithWildCard(TrieNode node,String word,ArrayList<String> res,int position,String query){
+        if(node==null) return ;
+
+        if(query.length() == word.length() ){
+            if(node.value!=null) res.add(word);
+            return ;
+        }
+
+        if(query.charAt(position)=='*'){
+            for(int i=0;i<26;i++){
+            if(node.children[i]!=null){
+                char ch = (char)('a'+i);
+                collectKeysWithWildCard(node.children[i],word+ch,res,position+1,query);
+            }
+            }
+        }else{
+
+            char ch = query.charAt(position);
+            if(node.children[ch-'a']!=null){
+                collectKeysWithWildCard(node.children[ch-'a'],word+ch,res,position+1,query);
+            }
+
+        }
+    }
 }
